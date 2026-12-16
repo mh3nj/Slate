@@ -28,6 +28,7 @@ import {
   STUDIO_TOKEN_DEFS,
 } from '../lib/studioThemes';
 import type {
+  CursorDotsMode,
   HexColor,
   LogoColorMode,
   LogoDisplayMode,
@@ -797,6 +798,33 @@ export function StudioThemesView({
                     </button>
                   ))}
                 </div>
+              </div>
+
+              <div className="space-y-1">
+                <span className="text-[11px] text-[var(--st-muted)]">{t('studio.cursorDots')}</span>
+                <div className="grid grid-cols-3 gap-1">
+                  {(
+                    [
+                      ['auto', t('studio.cursorDotsAuto')],
+                      ['on', t('studio.cursorDotsOn')],
+                      ['off', t('studio.cursorDotsOff')],
+                    ] as [CursorDotsMode, string][]
+                  ).map(([m, label]) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => onUpdateVisibility({ ...visibility, cursorDots: m })}
+                      className={`px-2 py-1.5 text-[11px] font-medium rounded-[var(--st-r-xs)] border truncate ${
+                        visibility.cursorDots === m
+                          ? 'border-[var(--st-accent)] bg-[var(--st-accent-soft)]'
+                          : 'border-[var(--st-border)] text-[var(--st-muted)]'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <p className="text-[11px] leading-relaxed text-[var(--st-muted)]">{t('studio.cursorDotsHint')}</p>
               </div>
             </section>
 

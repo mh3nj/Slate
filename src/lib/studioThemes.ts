@@ -12,6 +12,7 @@ export const DEFAULT_VISIBILITY_PREFS: VisibilityPrefs = {
   warmth: 0,
   density: 'comfortable',
   radius: 'balanced',
+  cursorDots: 'auto',
   logoDisplay: 'lockup',
   logoColorMode: 'theme',
   customLogoMark: '#71D5BD',

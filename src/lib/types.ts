@@ -205,6 +205,7 @@ export type LogoDisplayMode = 'lockup' | 'mark';
 export type LogoColorMode = 'theme' | 'telegram' | 'mono' | 'custom';
 export type UiDensity = 'compact' | 'comfortable' | 'spacious';
 export type UiRadiusScale = 'sharp' | 'balanced' | 'soft';
+export type CursorDotsMode = 'auto' | 'on' | 'off';
 
 export interface VisibilityPrefs {
   fontScale: number; // 90..125
@@ -213,6 +214,7 @@ export interface VisibilityPrefs {
   warmth: number; // 0..25
   density: UiDensity;
   radius: UiRadiusScale;
+  cursorDots: CursorDotsMode;
   logoDisplay: LogoDisplayMode;
   logoColorMode: LogoColorMode;
   customLogoMark: HexColor;

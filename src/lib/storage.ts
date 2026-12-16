@@ -6,6 +6,7 @@ import { DEFAULT_VISIBILITY_PREFS } from './studioThemes';
 import { normalizeProject } from './project';
 import type {
   ColorBlindMode,
+  CursorDotsMode,
   HexColor,
   LibraryItem,
   PreviewScenario,
@@ -190,7 +191,11 @@ export const storage = {
     if (!raw) return { ...DEFAULT_VISIBILITY_PREFS };
     try {
       const parsed = JSON.parse(raw) as Partial<VisibilityPrefs>;
-      return { ...DEFAULT_VISIBILITY_PREFS, ...parsed };
+      const prefs = { ...DEFAULT_VISIBILITY_PREFS, ...parsed };
+      if (prefs.cursorDots !== 'auto' && prefs.cursorDots !== 'on' && prefs.cursorDots !== 'off') {
+        prefs.cursorDots = 'auto' as CursorDotsMode;
+      }
+      return prefs;
     } catch {
       return { ...DEFAULT_VISIBILITY_PREFS };
     }

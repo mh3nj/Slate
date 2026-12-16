@@ -956,7 +956,7 @@ export default function App() {
                   mobilePane === 'preview' ? 'flex' : 'hidden lg:flex'
                 }`}
               >
-                <AntigravityDots themeKey={displayedStudioTheme.id} />
+                <AntigravityDots themeKey={displayedStudioTheme.id} mode={visibility.cursorDots} />
                 <TelegramPreview
                   palette={derivedPalette}
                   wallpaper={effectiveProject.wallpaper}
@@ -981,6 +981,7 @@ export default function App() {
             savedRecipes={savedRecipes}
             shortlist={generatorShortlist}
             isMobileViewport={isMobileViewport}
+            cursorDotsMode={visibility.cursorDots}
             onSaveRecipe={handleSaveGeneratorRecipe}
             onDeleteRecipe={handleDeleteGeneratorRecipe}
             onUpdateShortlist={setGeneratorShortlist}

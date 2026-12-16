@@ -14,14 +14,17 @@ import {
   type PointerState,
   type RippleWave,
 } from '../lib/antigravity';
+import type { CursorDotsMode } from '../lib/types';
 
 interface AntigravityDotsProps {
   /** Optional trigger string (e.g. active theme id) to force an immediate color resample. */
   themeKey?: string;
+  /** User choice: auto follows the system reduced motion setting, on always reacts, off never reacts. */
+  mode?: CursorDotsMode;
   className?: string;
 }
 
-export function AntigravityDots({ themeKey, className = '' }: AntigravityDotsProps) {
+export function AntigravityDots({ themeKey, mode = 'auto', className = '' }: AntigravityDotsProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const colorsRef = useRef<{
     base: [number, number, number];
@@ -43,10 +46,12 @@ export function AntigravityDots({ themeKey, className = '' }: AntigravityDotsPro
     const parent = canvas.parentElement;
     if (!parent) return;
 
-    const reducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionQuery =
+      typeof window !== 'undefined' && window.matchMedia
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+    let reducedMotion = motionQuery ? motionQuery.matches : false;
+    const reactiveEnabled = () => mode === 'on' || (mode === 'auto' && !reducedMotion);
 
     let width = 0;
     let height = 0;
@@ -144,7 +149,7 @@ export function AntigravityDots({ themeKey, className = '' }: AntigravityDotsPro
     };
 
     const wakeLoop = () => {
-      if (reducedMotion || rafId !== null) return;
+      if (!reactiveEnabled() || rafId !== null) return;
       lastTs = 0;
       canvas.setAttribute('data-animating', 'true');
       rafId = requestAnimationFrame(tick);
@@ -187,7 +192,7 @@ export function AntigravityDots({ themeKey, className = '' }: AntigravityDotsPro
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (reducedMotion || width <= 0 || height <= 0) return;
+      if (!reactiveEnabled() || width <= 0 || height <= 0) return;
       const rect = parent.getBoundingClientRect();
       rectCache = rect;
       const x = e.clientX - rect.left;
@@ -213,7 +218,7 @@ export function AntigravityDots({ themeKey, className = '' }: AntigravityDotsPro
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      if (reducedMotion || width <= 0 || height <= 0) return;
+      if (!reactiveEnabled() || width <= 0 || height <= 0) return;
       const rect = parent.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -229,6 +234,24 @@ export function AntigravityDots({ themeKey, className = '' }: AntigravityDotsPro
         pointer.active = false;
         wakeLoop();
       }
+    };
+
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      reducedMotion = e.matches;
+      if (!reactiveEnabled()) {
+        pointer.active = false;
+        pointer.vx = 0;
+        pointer.vy = 0;
+        for (let i = 0; i < dots.length; i++) {
+          dots[i].dx = 0;
+          dots[i].dy = 0;
+          dots[i].vx = 0;
+          dots[i].vy = 0;
+          dots[i].energy = 0;
+        }
+        stopLoop();
+      }
+      draw();
     };
 
     const onVisibilityChange = () => {
@@ -247,6 +270,7 @@ export function AntigravityDots({ themeKey, className = '' }: AntigravityDotsPro
     window.addEventListener('blur', onPointerLeave);
     window.addEventListener('scroll', refreshRect, { passive: true });
     document.addEventListener('visibilitychange', onVisibilityChange);
+    if (motionQuery) motionQuery.addEventListener('change', onMotionChange);
 
     return () => {
       stopLoop();
@@ -259,8 +283,9 @@ export function AntigravityDots({ themeKey, className = '' }: AntigravityDotsPro
       window.removeEventListener('blur', onPointerLeave);
       window.removeEventListener('scroll', refreshRect);
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (motionQuery) motionQuery.removeEventListener('change', onMotionChange);
     };
-  }, []);
+  }, [mode]);
 
   useEffect(() => {
     redrawRef.current?.();
@@ -271,6 +296,7 @@ export function AntigravityDots({ themeKey, className = '' }: AntigravityDotsPro
       ref={canvasRef}
       aria-hidden="true"
       data-testid="antigravity-dots"
+      data-cursor-dots-mode={mode}
       data-animating="false"
       className={`pointer-events-none absolute inset-0 z-0 block ${className}`}
     />

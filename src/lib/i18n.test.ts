@@ -156,6 +156,12 @@ test('storage persists locale with fallback and generator state including previe
     assert.deepEqual(loaded.config.moods, ['calm']);
     assert.equal(loaded.history.length, 1);
     assert.equal(loaded.historyIdx, 0);
+
+    assert.equal(storage.loadVisibilityPrefs().cursorDots, 'auto');
+    storage.saveVisibilityPrefs({ ...storage.loadVisibilityPrefs(), cursorDots: 'on' });
+    assert.equal(storage.loadVisibilityPrefs().cursorDots, 'on');
+    mem.set('slate:v2:visibility', JSON.stringify({ cursorDots: 'sometimes' }));
+    assert.equal(storage.loadVisibilityPrefs().cursorDots, 'auto');
   } finally {
     if (prevWindow === undefined) {
       delete (globalThis as { window?: unknown }).window;

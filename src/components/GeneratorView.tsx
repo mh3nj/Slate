@@ -57,6 +57,7 @@ import {
 import { extractPaletteFromImage, MOOD_PRESETS, slotsToMasters } from '../lib/paletteGen';
 import { deriveFullPalette } from '../lib/semantic';
 import type {
+  CursorDotsMode,
   HexColor,
   PreviewScenario,
   PreviewViewMode,
@@ -80,6 +81,7 @@ interface GeneratorViewProps {
   savedRecipes: SavedRecipe[];
   shortlist: GeneratedRoll[];
   isMobileViewport: boolean;
+  cursorDotsMode?: CursorDotsMode;
   onSaveRecipe: (name: string, config: GeneratorConfig) => void;
   onDeleteRecipe: (id: string) => void;
   onUpdateShortlist: (updater: (prev: GeneratedRoll[]) => GeneratedRoll[]) => void;
@@ -184,6 +186,7 @@ export function GeneratorView({
   savedRecipes,
   shortlist,
   isMobileViewport,
+  cursorDotsMode = 'auto',
   onSaveRecipe,
   onDeleteRecipe,
   onUpdateShortlist,
@@ -1227,7 +1230,7 @@ export function GeneratorView({
           <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
             {stageTab === 'stage' && (
               <div className="stage-canvas relative flex-1 min-w-0 min-h-0 overflow-hidden flex flex-col">
-                <AntigravityDots />
+                <AntigravityDots mode={cursorDotsMode} />
                 <div className="relative z-10 flex-1 min-h-0 overflow-y-auto thin-scroll p-3 sm:p-4 flex flex-col">
                   {/* Inline stage bar */}
                   <div className="flex items-center justify-between gap-2 mb-2 shrink-0">
