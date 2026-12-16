@@ -17,6 +17,7 @@ releases/
 .vite/
 .cache/
 logs/
+.vercel/
 
 # Logs
 *.log
