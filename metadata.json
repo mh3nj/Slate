@@ -1,0 +1,6 @@
+{
+  "name": "Slate — Telegram Theme Studio",
+  "description": "Design, customize, preview, and export Telegram themes and wallpapers for desktop, Android, and iOS with customizable studio themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

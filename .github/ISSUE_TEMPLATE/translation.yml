@@ -1,0 +1,40 @@
+name: Translation update or new language
+description: Fix a wording issue, RTL alignment bug, or propose a new locale.
+title: "[i18n]: "
+labels: ["i18n"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        See `docs/TRANSLATIONS.md` for locale layout, placeholder rules, and the RTL checklist.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request type
+      options:
+        - Fix or improve existing translation
+        - RTL layout or bidirectional text issue
+        - Request or contribute a new language
+    validations:
+      required: true
+
+  - type: input
+    id: language
+    attributes:
+      label: Language and code
+      placeholder: "German (de), Persian (fa), Turkish (tr)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Share the translation key or current text, your suggested wording, or a screenshot of the layout issue.
+      placeholder: |
+        Key or screen: Export modal
+        Current: ...
+        Suggested: ...
+    validations:
+      required: true

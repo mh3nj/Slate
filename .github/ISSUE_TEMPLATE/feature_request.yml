@@ -1,0 +1,52 @@
+name: Feature request
+description: Suggest a new tool, export option, or workflow improvement for Slate.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share what you would like to see in Slate. Keep in mind that Slate stays 100% client-side and does not use AI models or external backend services.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the workflow gap or friction you ran into.
+      placeholder: When comparing two generated palettes I want to copy their hex codes together.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Explain how the feature should look or behave.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area of Slate
+      options:
+        - Colors editor / contrast
+        - Procedural generator
+        - Wallpaper studio
+        - Studio themes / visibility
+        - Library / presets
+        - Live preview (Mobile / Desktop)
+        - Export / import
+        - Accessibility / RTL
+        - Documentation / tooling
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context
+      description: Add mockups, references, or Telegram theme format details if applicable.
+    validations:
+      required: false

@@ -1,0 +1,79 @@
+name: Bug report
+description: Report broken behavior, export errors, or layout issues in Slate.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue. Fill in as much detail as you can so it is easy to reproduce.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Briefly describe the bug and what you expected to happen instead.
+      placeholder: Exporting a theme with a mesh wallpaper produces a blank background in Telegram Desktop.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps needed to trigger the issue.
+      placeholder: |
+        1. Open the Wallpaper tab and pick Mesh mode.
+        2. Click Export and download the .tdesktop-theme file.
+        3. Import the file in Telegram Desktop.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area of Slate
+      options:
+        - Colors editor / contrast
+        - Procedural generator
+        - Wallpaper studio
+        - Studio themes / visibility
+        - Library / presets
+        - Live preview (Mobile / Desktop)
+        - Export / import
+        - Localization / RTL
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and OS
+      placeholder: "Firefox 133 on Linux, Chrome 131 on macOS, Safari on iOS 18"
+    validations:
+      required: true
+
+  - type: input
+    id: locale
+    attributes:
+      label: Language / locale (if relevant)
+      placeholder: "en, fa, ar, de, ko, zh, ja"
+    validations:
+      required: false
+
+  - type: input
+    id: recipe
+    attributes:
+      label: Generator recipe code (if relevant)
+      placeholder: "SLT-..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots, logs, or sample files
+      description: Attach a screenshot, browser console error, or .slate.json / theme file if helpful.
+    validations:
+      required: false
